@@ -4,6 +4,9 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
+import type { Database } from "@/lib/types/database";
+
+type BookUpdate = Database["public"]["Tables"]["books"]["Update"];
 
 export interface BookFormState {
   error?: string;
@@ -64,7 +67,7 @@ export async function saveBook(
   }
 
   if (id) {
-    const update: Record<string, unknown> = {
+    const update: BookUpdate = {
       title,
       author,
       description: description || null,
