@@ -15,7 +15,7 @@ export default function SignOutButton() {
         router.push("/login");
         router.refresh();
       }}
-      className="text-sm text-gray-600 hover:text-gray-900"
+      className="text-zinc-600 transition hover:text-(--foreground) dark:text-zinc-400"
     >
       Sign out
     </button>

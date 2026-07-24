@@ -33,37 +33,37 @@ export default function LoginForm({ redirectTo }: { redirectTo: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-col gap-1.5 text-sm font-medium">
         Email
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="rounded-md border px-3 py-2"
+          className="rounded-lg border border-zinc-200 bg-transparent px-3 py-2 text-sm outline-none transition focus:border-(--accent) focus:ring-2 focus:ring-(--accent)/20 dark:border-zinc-700"
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-col gap-1.5 text-sm font-medium">
         Password
         <input
           type="password"
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="rounded-md border px-3 py-2"
+          className="rounded-lg border border-zinc-200 bg-transparent px-3 py-2 text-sm outline-none transition focus:border-(--accent) focus:ring-2 focus:ring-(--accent)/20 dark:border-zinc-700"
         />
       </label>
       {error && <p className="text-sm text-red-600">{error}</p>}
       <button
         type="submit"
         disabled={loading}
-        className="rounded-md bg-black px-4 py-2 text-sm text-white disabled:opacity-50"
+        className="mt-2 rounded-lg bg-gradient-to-r from-(--accent) to-(--accent-2) px-4 py-2.5 text-sm font-semibold text-(--accent-foreground) shadow-md shadow-(--accent)/25 transition hover:scale-[1.02] hover:shadow-lg disabled:opacity-50 disabled:hover:scale-100"
       >
         {loading ? "Logging in..." : "Login"}
       </button>
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-zinc-500 dark:text-zinc-400">
         Don&apos;t have an account?{" "}
-        <Link href="/signup" className="underline">
+        <Link href="/signup" className="font-medium text-(--accent) hover:underline">
           Sign up
         </Link>
       </p>

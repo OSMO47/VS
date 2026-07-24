@@ -50,7 +50,7 @@ export default function BuyButton({
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="rounded-md bg-black px-4 py-2 text-sm text-white disabled:opacity-50"
+        className="rounded-lg bg-gradient-to-r from-(--accent) to-(--accent-2) px-5 py-2.5 text-sm font-semibold text-(--accent-foreground) shadow-md shadow-(--accent)/25 transition hover:scale-105 hover:shadow-lg disabled:opacity-50 disabled:hover:scale-100"
       >
         {loading ? "Redirecting..." : "Buy now"}
       </button>
